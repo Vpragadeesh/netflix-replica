@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unofficial Netflix replica built with HTML5, CSS3 and JavaScript for educational purposes.">
+  <title>Netflix Replica — Watch TV Shows &amp; Movies (Demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ LANDING VIEW (structure observed via REA on netflix.com) ============ -->
+  <div id="landingView">
+    <header class="landing-header">
+      <a class="logo" href="#" aria-label="Netflix Replica home">NETFLIX<span class="logo-replica">REPLICA</span></a>
+      <div class="landing-header-actions">
+        <label class="visually-hidden" for="langSelect">Select Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Select Language">
+          <option value="en" selected>English</option>
+          <option value="es">Español</option>
+        </select>
+        <button id="signInBtn" class="btn btn-red btn-sm" type="button">Sign In</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-collage" aria-hidden="true">
+        <img src="assets/posters/poster-03.svg" alt=""><img src="assets/posters/poster-05.svg" alt=""><img src="assets/posters/poster-09.svg" alt=""><img src="assets/posters/poster-13.svg" alt="">
+        <img src="assets/posters/poster-18.svg" alt=""><img src="assets/posters/poster-06.svg" alt=""><img src="assets/posters/poster-21.svg" alt=""><img src="assets/posters/poster-11.svg" alt="">
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 id="heroHeading">Unlimited movies, TV shows, and more</h1>
+        <p class="hero-sub" data-i18n="heroSub">Watch anywhere. Cancel anytime.</p>
+        <p class="hero-cta-text" data-i18n="ctaText">Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="email-form" id="heroForm" novalidate>
+          <label class="visually-hidden" for="heroEmail">Email address</label>
+          <input id="heroEmail" name="email" type="email" autocomplete="email" minlength="5" maxlength="50"
+                 placeholder="Email address" aria-describedby="heroFormMsg">
+          <button class="btn btn-red btn-lg" type="submit"><span data-i18n="getStarted">Get Started</span> <span aria-hidden="true">&rsaquo;</span></button>
+        </form>
+        <p class="form-msg" id="heroFormMsg" role="alert" aria-live="polite"></p>
+        <p class="demo-note">Demo only — no account created, no data sent anywhere. Valid email (or “Sign In”) opens the browse demo below.</p>
+      </div>
+    </section>
+
+    <main>
+      <section class="section trending-section" aria-labelledby="trendingHeading">
+        <h2 id="trendingHeading">Trending Now</h2>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" data-scroll-target="trendingRow" data-dir="-1" aria-label="Scroll trending left">&lsaquo;</button>
+          <ol class="trending-row" id="trendingRow"></ol>
+          <button class="carousel-btn next" type="button" data-scroll-target="trendingRow" data-dir="1" aria-label="Scroll trending right">&rsaquo;</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="reasonsHeading">
+        <h2 id="reasonsHeading">More Reasons to Join</h2>
+        <div class="reasons-grid">
+          <article class="reason-card">
+            <h3>Enjoy on your TV</h3>
+            <p>Watch on smart TVs, streaming sticks, consoles and more — all in one familiar layout.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2" fill="none" stroke="#e50914" stroke-width="2"/><path d="M8 22h8M12 18v4" stroke="#e50914" stroke-width="2" stroke-linecap="round"/></svg>
+          </article>
+          <article class="reason-card">
+            <h3>Download your shows to watch offline</h3>
+            <p>Save favourites easily and always have something to watch, even without a connection.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+          <article class="reason-card">
+            <h3>Watch everywhere</h3>
+            <p>Stream unlimited movies and TV shows on your phone, tablet, laptop and TV.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="2" fill="none" stroke="#e50914" stroke-width="2"/><rect x="17" y="8" width="5" height="12" rx="1.5" fill="none" stroke="#e50914" stroke-width="2"/></svg>
+          </article>
+          <article class="reason-card">
+            <h3>Create profiles for kids</h3>
+            <p>Send kids on adventures with their favourite characters in a space made just for them.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="#e50914" stroke-width="2"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round"/></svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faqHeading">
+        <h2 id="faqHeading">Frequently Asked Questions</h2>
+        <ul class="faq-list" id="faqList"></ul>
+      </section>
+
+      <section class="section cta-section" aria-labelledby="ctaHeading">
+        <h2 id="ctaHeading" class="visually-hidden">Get started</h2>
+        <p class="hero-cta-text" data-i18n="ctaText">Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="email-form" id="ctaForm" novalidate>
+          <label class="visually-hidden" for="ctaEmail">Email address</label>
+          <input id="ctaEmail" name="email" type="email" autocomplete="email" minlength="5" maxlength="50"
+                 placeholder="Email address" aria-describedby="ctaFormMsg">
+          <button class="btn btn-red btn-lg" type="submit"><span data-i18n="getStarted">Get Started</span> <span aria-hidden="true">&rsaquo;</span></button>
+        </form>
+        <p class="form-msg" id="ctaFormMsg" role="alert" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <p>Questions? Call <a href="tel:000-800-000-0000">000-800-000-0000</a> (demo number)</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="return false">FAQ</a></li>
+        <li><a href="#" onclick="return false">Help Center</a></li>
+        <li><a href="#" onclick="return false">Account</a></li>
+        <li><a href="#" onclick="return false">Media Center</a></li>
+        <li><a href="#" onclick="return false">Investor Relations</a></li>
+        <li><a href="#" onclick="return false">Jobs</a></li>
+        <li><a href="#" onclick="return false">Ways to Watch</a></li>
+        <li><a href="#" onclick="return false">Terms of Use</a></li>
+        <li><a href="#" onclick="return false">Privacy</a></li>
+        <li><a href="#" onclick="return false">Cookie Preferences</a></li>
+        <li><a href="#" onclick="return false">Corporate Information</a></li>
+        <li><a href="#" onclick="return false">Contact Us</a></li>
+      </ul>
+      <p class="footer-disclaimer">Unofficial educational replica. Not affiliated with Netflix, Inc. Titles and posters on this page are fictional demo content — locally generated SVG artwork in `assets/posters/`.</p>
+    </footer>
+  </div>
+
+  <!-- ============ BROWSE VIEW (demo — signed-in Netflix UI was NOT observed; see README) ============ -->
+  <div id="browseView" hidden>
+    <header class="topnav" id="topnav">
+      <a class="logo" href="#" id="browseLogo" aria-label="Netflix Replica browse home">NETFLIX<span class="logo-replica">REPLICA</span></a>
+      <nav class="topnav-links" id="topnavLinks" aria-label="Browse">
+        <button type="button" class="nav-link active" data-filter="all">Home</button>
+        <button type="button" class="nav-link" data-filter="series">TV Shows</button>
+        <button type="button" class="nav-link" data-filter="movie">Movies</button>
+        <button type="button" class="nav-link" data-filter="mylist">My List</button>
+      </nav>
+      <div class="topnav-actions">
+        <button class="icon-btn mobile-only" type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu">&#9776;</button>
+        <div class="search-box" id="searchBox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="Titles, genres…" aria-label="Search titles">
+        </div>
+        <button class="icon-btn bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16zM10 21a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span class="bell-badge">3</span>
+        </button>
+        <div class="profile-menu-wrap">
+          <button class="profile-btn" type="button" id="profileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Profile menu">
+            <span class="avatar" aria-hidden="true">R</span><span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" hidden>
+            <p class="profile-name">Demo Profile</p>
+            <button type="button" id="signOutBtn">Sign out of demo</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="billboard" aria-labelledby="billboardTitle">
+      <div class="billboard-bg" id="billboardBg" aria-hidden="true"><img id="billboardImg" class="billboard-img" src="assets/hero-paper-moon.svg" alt=""></div>
+      <div class="billboard-fade" aria-hidden="true"></div>
+      <div class="billboard-content">
+        <p class="billboard-eyebrow"><span class="n-badge">N</span> <span id="billboardKind">SERIES</span></p>
+        <h1 id="billboardTitle">Paper Moon Heist</h1>
+        <p class="billboard-meta"><span class="match" id="billboardMatch">98% Match</span> <span id="billboardYear">2026</span> <span class="maturity" id="billboardRating">TV-MA</span> <span id="billboardDuration">2 Seasons</span></p>
+        <p class="billboard-overview" id="billboardOverview"></p>
+        <div class="billboard-actions">
+          <button class="btn btn-play" type="button" id="billboardPlay">&#9654; Play</button>
+          <button class="btn btn-more" type="button" id="billboardMore">&#9432; More Info</button>
+        </div>
+      </div>
+      <div class="billboard-badge" id="billboardBadge">TV-MA</div>
+    </section>
+
+    <main class="browse-main">
+      <section id="searchResults" hidden aria-labelledby="searchHeading">
+        <h2 id="searchHeading">Results</h2>
+        <div class="search-grid" id="searchGrid"></div>
+        <p class="empty-note" id="searchEmpty" hidden>No titles match your search.</p>
+      </section>
+      <div id="browseRows"></div>
+    </main>
+
+    <footer class="browse-footer">
+      <p>Unofficial educational replica — fictional titles &amp; locally generated SVG poster artwork. No video is played; Play is a demo control.</p>
+      <button class="btn btn-ghost" type="button" id="backToLandingBtn">Back to landing page</button>
+    </footer>
+  </div>
+
+  <!-- ============ DETAIL MODAL ============ -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" id="modalClose" aria-label="Close details">&times;</button>
+      <div class="modal-banner" id="modalBanner">
+        <img id="modalImg" class="modal-img" src="assets/posters/poster-01.svg" alt="">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-banner-actions">
+          <button class="btn btn-play" type="button" id="modalPlay">&#9654; Play</button>
+          <button class="circle-btn" type="button" id="modalListBtn" aria-label="Add to My List">+</button>
+        </div>
+        <p class="demo-player-note" id="demoPlayerNote" hidden>Demo player — no video file in this replica.</p>
+      </div>
+      <div class="modal-body">
+        <p class="modal-meta"><span class="match" id="modalMatch"></span> <span id="modalYear"></span> <span class="maturity" id="modalRating"></span> <span id="modalDuration"></span></p>
+        <p id="modalOverview"></p>
+        <p class="modal-genres">Cast: <span id="modalCast"></span><br>Genres: <span id="modalGenres"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
